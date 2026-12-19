@@ -45,8 +45,9 @@ source "qemu" "image" {
   # Required for cloud-init user data `write_files` to work.
   shutdown_command = "sudo shutdown now"
 
-  cpus   = 4
-  memory = 8192 # MiB.
+  cpus      = 4
+  disk_size = "80G"
+  memory    = 8192 # MiB.
 
   accelerator     = "kvm"
   format          = var.format
