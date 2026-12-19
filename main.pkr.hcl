@@ -63,6 +63,9 @@ source "qemu" "image" {
     "/user-data" = join("\n", ["#cloud-config", jsonencode({
       autoinstall = {
         version = 1
+        apt = {
+          fallback = "abort"
+        }
         identity = {
           hostname = uuidv4() # Field is required.
           password = var.password_hash
