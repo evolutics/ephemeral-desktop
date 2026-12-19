@@ -76,6 +76,7 @@ source "qemu" "image" {
           authorized-keys = local.ssh_authorized_keys
           install-server  = true
         }
+        updates = "all"
         user-data = {
           mounts = [
             [local.share_name, local.share_mount_point, "virtiofs"],
