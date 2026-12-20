@@ -82,7 +82,7 @@ source "qemu" "image" {
         updates = "all"
         user-data = {
           mounts = [
-            [local.share_name, local.share_mount_point, "virtiofs"],
+            [local.share_name, local.share_mount_point, "virtiofs", "noauto,x-systemd.automount", "0", "0"],
           ]
           runcmd = [
             "snap refresh",
