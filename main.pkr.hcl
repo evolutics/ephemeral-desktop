@@ -135,7 +135,7 @@ build {
 
   provisioner "shell" {
     inline = [
-      "cloud-init status --wait",
+      "cloud-init status --long --wait",
       "sudo apt-get --yes purge openssh-server",
       "sudo ufw --force enable",
     ]
