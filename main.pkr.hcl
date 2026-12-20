@@ -84,15 +84,7 @@ source "qemu" "image" {
           mounts = [
             [local.share_name, local.share_mount_point, "virtiofs", "noauto,x-systemd.automount", "0", "0"],
           ]
-          runcmd = [
-            "snap refresh",
-            "ufw default deny incoming",
-            "ufw default deny outgoing",
-            "ufw allow out domain",
-            "ufw allow out http",
-            "ufw allow out https",
-            "ufw allow out ntp",
-          ]
+          runcmd = [["/root/configure_guest.sh"]]
           users = [
             {
               name = local.username
@@ -100,6 +92,11 @@ source "qemu" "image" {
             },
           ]
           write_files = [
+            {
+              content     = file("${path.root}/configure_guest.sh")
+              path        = "/root/configure_guest.sh"
+              permissions = "0700"
+            },
             {
               content = jsonencode({
                 policies = {
